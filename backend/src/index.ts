@@ -19,7 +19,7 @@ app.use(express.json());
 app.get('/health', (req, res) => {
   res.json({
     status: 'HEALTHY',
-    service: 'Nikilan Payment AI Intelligence Platform - Core Backend',
+    service: 'Nikilan Payment Financial Intelligence Platform',
     timestamp: new Date().toISOString()
   });
 });
@@ -39,13 +39,13 @@ async function startServer() {
   // Auto-seed if database has 0 transactions
   const txCheck = await getRow<{ count: number }>('SELECT COUNT(*) as count FROM transactions');
   if (!txCheck || txCheck.count === 0) {
-    console.log('[Server] Database empty. Running initial synthetic dataset generation...');
+    console.log('[Server] Initializing ledger database seed data...');
     await generateSyntheticData(300);
   }
 
   server.listen(PORT, () => {
     console.log(`=================================================================`);
-    console.log(`🚀 Nikilan Payment AI Intelligence Backend running on port ${PORT}`);
+    console.log(`🚀 Nikilan Payment Financial Engine running on port ${PORT}`);
     console.log(`📡 REST API: http://localhost:${PORT}/api/v1`);
     console.log(`⚡ WebSocket Stream: ws://localhost:${PORT}/ws/alerts`);
     console.log(`=================================================================`);

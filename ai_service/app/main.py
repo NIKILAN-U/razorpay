@@ -10,9 +10,9 @@ from app.models.smart_retry import smart_retry_model
 from app.rag.assistant import assistant_engine
 
 app = FastAPI(
-    title="Nikilan Payment AI/ML Microservice",
-    description="Production-Ready AI Engine for Risk Scoring, Revenue Forecasting, Fraud Ring Graphing & RAG Assistant",
-    version="2.0.0"
+    title="Nikilan Payment Risk & Financial ML Analytics Service",
+    description="Machine Learning Service for Risk Scoring, Revenue Forecasting, Fraud Ring Network Analysis & Financial Analytics",
+    version="1.0.0"
 )
 
 # Request Models
@@ -40,7 +40,7 @@ class AssistantRequest(BaseModel):
 def health_check():
     return {
         "status": "HEALTHY",
-        "service": "Nikilan Payment AI Microservice",
+        "service": "Nikilan Payment Financial Analytics ML Microservice",
         "models": ["risk-xgb-v4.2", "time-series-ensemble-v2", "smart-retry-xgb-v1.8"],
         "timestamp": datetime.datetime.utcnow().isoformat()
     }

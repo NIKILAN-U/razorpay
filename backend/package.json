@@ -1,7 +1,7 @@
 {
   "name": "nikilan-payment-backend",
   "version": "1.0.0",
-  "description": "Backend API & Event Engine for Nikilan Payment AI Intelligence Platform",
+  "description": "Nikilan Payment Gateway Financial Ledger & Analytics Engine",
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc",
